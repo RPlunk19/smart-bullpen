@@ -49,6 +49,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T18 | Coach attention | Dashboard count matches filter; scheduled rest alone is not an alert; visible reasons and direct corrective links; record review clears only new-record flags | P1 | Retest |
 
+| T19 | Assignment adherence | Exact assignment identity, completed/partial/missed/excused statuses, overdue coach flag, safe reschedule preview and actual-workload rest validation | P0 | Planned |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -64,6 +66,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | B10 | Game-specific analytics and exact launch behavior | P1 | Open risk | Cross-game regression and real device tests |
 
 | B11 | Coach attention count/filter mismatch; planned rest looks like an error; causes hidden | P1 | Fix submitted; retest | Home alpha 2026-11-29; 0.32.3, test T18 |
+
+| B12 | Missed assignments do not trigger coach review or plan adjustment; same-day game matching is not exact assignment completion | P0 | Open | Code inspection 2026-11-29; prioritize before remote pilot, T19 |
 
 ## Deferred feature backlog
 - Custom exercise library: private local IndexedDB uploads, metadata, routine builder, assigned warm-up/cooldown/recovery, video transfer. Prioritize later; no new exercise project during stabilization.
@@ -89,6 +93,12 @@ All entries pending field verification unless explicitly noted. Prior automated 
 |---|---|---|---|---|---|---|---|---|---|
 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
+
+## Assignment adherence design (proposed; not implemented)
+- Persist assignment ID and revision with actual session result; distinguish scheduled, in progress, completed, partial, overdue/unverified, excused, and rescheduled. Do not infer a missed workout from unsynced or missing records alone, or demand a pitch minimum to earn completion.
+- Coach dashboard should show today's completion and unresolved overdue assignments, with direct review/reschedule/excuse actions. Preserve original assignment history and actual throws; do not credit unrelated Arcade play automatically.
+- Offer coach-approved move to next eligible day and shift discretionary training/rest blocks with preview. Keep fixed games/events, official pitching rest, pain restrictions and actual workload intact; recompute prospective ACWR and conflicts before save. Never silently add missed throws to next workout or remove mandatory rest. Shared races require separate coordinated resolution.
+- Include in January pilot minimum scope; local implementation and verification first. No code changes in this planning update.
 
 ## Decision log
 - 2026-11-29: Major-feature freeze for stabilization; December home alpha and January practice pilot. Remote January goal is conditional; prioritize secure minimal vertical slice over Exercise Studio.
