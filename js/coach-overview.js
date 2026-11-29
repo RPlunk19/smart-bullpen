@@ -8,7 +8,7 @@ function attention(C,W,T,roster,coach,p,today){const a=review(C,W,roster,coach,p
 if(wellness?.pain||wellness?.limited)add("symptoms","Pain or limited movement","Stop throwing; seek appropriate assessment.","wellness");
 if(a.rest.exceeded)add("limit","Official pitch limit exceeded","Review recorded game pitching and applicable rules.","rules");
 if(upcoming.conflicts.length||v.scheduleConflict||v.eventConflict||v.conflict)add("conflict","Schedule conflict","Review overlapping activity or a throwing assignment that conflicts with restrictions.","calendar");
-if(a.rest.required&&a.plans.some(x=>x.type==="training"))add("restConflict","Required rest conflicts with training",W.restLabel(a.rest),"calendar");
+if(a.rest.required&&a.plans.some(x=>x.type==="training"))add("gameRest","Game pitching rest advisory","Review non-game workload; "+W.restLabel(a.rest),"rules");
 if(v.discussionRequired)add("discussion","Wellness discussion needed","Athlete reported a concern and has not confirmed discussion.","wellness");
 if(Number.isFinite(a.ratio)&&a.ratio>(coach.workload.settings[p.id]?.review??1.3))add("acwr","Elevated ACWR",a.ratio.toFixed(2)+" exceeds the workload review reference.","workload");
 const plannedRest=a.plans.some(x=>["rest","recovery","away"].includes(x.type)),training=a.plans.some(x=>x.type==="training");
@@ -17,7 +17,7 @@ if(!training&&!plannedRest&&!a.rest.known&&!Number.isInteger(coach.workload.sett
 if(training&&!wellness)add("checkin","Check-in not submitted","Athlete has not shared today's check-in. No coach sign-off required.","wellness");
 if(newCheck&&(wellness?.concern||wellness?.pain||wellness?.limited))add("newCheck","New wellness concern","Review the reported flags and discuss with athlete.","wellness");
 if(newThrows)add("throws","New or changed throwing records","Review newly recorded workload.","throws");
-const needsAttention=issues.length>0,attentionRank=needsAttention?(issues.some(x=>["symptoms","limit","conflict","restConflict"].includes(x.key))?0:1):2;
-return {...a,rank:attentionRank,issues,needsAttention,plannedRest,upcoming,newCheck,newThrows,wellness,pending:false,discussionRequired:v.discussionRequired,discussionConfirmed:v.discussionConfirmed,hard:v.hard,reviewReason:v.reason,snapshot:s,events:coach.events.filter(e=>e.player===p.id&&e.date>=today&&e.date<=C.shift(today,3)).sort((a,b)=>a.date.localeCompare(b.date))};}
+const missed=T.overdue(p,coach,today),assignment=a.plans.find(x=>x.type==="training"),adherence=assignment?T.adherence(p,assignment,today):null;for(const m of missed)add("missed:"+m.id,"Unresolved training · "+m.date,T.adherence(p,m,today).status+" · "+(C.games[m.game]||m.game),"adherence");const needsAttention=issues.length>0,attentionRank=needsAttention?(issues.some(x=>["symptoms","limit","conflict","restConflict"].includes(x.key))?0:1):2;
+return {...a,rank:attentionRank,issues,missed,adherence,needsAttention,plannedRest,upcoming,newCheck,newThrows,wellness,pending:false,discussionRequired:v.discussionRequired,discussionConfirmed:v.discussionConfirmed,hard:v.hard,reviewReason:v.reason,snapshot:s,events:coach.events.filter(e=>e.player===p.id&&e.date>=today&&e.date<=C.shift(today,3)).sort((a,b)=>a.date.localeCompare(b.date))};}
 return {review,weekly,snapshot,attention};
 })();
