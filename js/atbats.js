@@ -5,6 +5,7 @@ const $=id=>document.getElementById(id),A=AtBats,T=AtBatTeams,S=PlayerStore,H=Cl
 let throwToken="",throwSaveFailed=false;
 function newThrowToken(){throwToken=CoachCenter.uid();throwSaveFailed=false;}
 function saveThrows(entries){const ok=PlayerStore.checkpoint(entries);if(!ok){throwSaveFailed=true;alert("Throw record could not be saved. Stop throwing and keep this screen open. Save the result before leaving.");}return ok;}
+document.addEventListener("click",e=>{const link=e.target.closest?.("a[href]");if(!throwToken||!link)return;if(!confirm("Leave this session? Recorded throws are saved, but unfinished game progress may be lost. Cancel to keep playing.")){e.preventDefault();e.stopImmediatePropagation();}},true);
 function screen(id){if(id!=="play"){cinema.stop();playing=false;}AvatarView.hide();for(const k of ["setup","play","result"])$(k).hidden=k!==id;}
 function teamOptions(select,defaultId){select.replaceChildren();for(const t of T.teams){const o=el("option",t.name+" — "+t.style);o.value=t.id;select.append(o);}select.value=defaultId;}
 function teamSetup(){const n=Number($("mode").value),root=$("teamChoices");root.replaceChildren();for(let i=0;i<n;i++){const l=el("label","Pitcher "+(i+1)+" team"),q=el("select");q.id="team"+i;teamOptions(q,T.teams[i].id);q.addEventListener("change",teamPreview);l.append(q);root.append(l);}teamOptions($("opponentTeam"),"forge");$("sharedOpponent").checked=false;teamPreview();}
