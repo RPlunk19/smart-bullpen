@@ -1,0 +1,88 @@
+# Smart Bullpen — Master Development Tracker
+Updated 2026-11-29 | Development milestone 0.32.2 (deployment and merge status not independently verified).
+This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
+
+## Immediate objective
+December 2026: home alpha using daily/weekly plans for the owner's sons. January 2027: youth team practice pilot; optional limited remote home programming only if security/privacy and end-to-end testing gates pass. January is a target, not a delivery promise. If not ready, continue supervised local practice; no public or unsecured youth data collection.
+
+## Roadmap (revised priorities)
+| Milestone | Target | Status | Exit gate |
+|---|---|---|---|
+| 0.32.x local stabilization | Dec 2026 | In progress | Repeat full coach-to-athlete workflow; zero critical data loss/safety bugs; verify throwing totals and prescribed vs actual workload |
+| 0.40.0 remote architecture spike | Dec 2026 | Planned | Synthetic data only; schema, migration, threat model, privacy review, cost estimate, server-side access design |
+| 0.40–0.50 pilot accounts | Dec–Jan | Planned | Parent-managed invitations, authenticated coach/parent, scoped athlete access, consent and revocation, deletion/export, isolated team data |
+| 0.60 pilot remote assignments | Jan 2027 stretch | Planned | Coach assigns/edits, athlete opens at home, results sync once, coach sees completion, network failure/retry tested; approved pilot only |
+| 0.33.x Exercise Studio | After stabilization / remote pilot priority | Deferred | Local custom videos, exercise CRUD, routines, equipment, warm-up throw counts, backup |
+| 0.34.x consolidation | After initial pilot | Planned | Consistent UX, verified game stats and rules, question bank and exercise review, regression suite |
+| 0.40–0.60 production backend | 2027 | Planned | Hardened migration/accounts/roles/team invitations and remote programming |
+| 0.70.x reliability/security | 2027 | Planned | Offline queue, conflict resolution, penetration/privacy review, recovery/deletion |
+| 0.80.x commercial preparation | 2027 | Planned | Name/trademark, legal review, subscription, distribution, support |
+| 0.90.x external beta | 2027 | Planned | Independent coaches, retention, usability, paid pilot |
+| 0.99.x release candidate / 1.0 | Late 2027 planning scenario | Planned | No launch blockers; verified billing, privacy, reliability and customer demand |
+Version ranges are provisional; choose monotonically increasing actual release numbers. Remote pilot may be labeled 0.32.x experimental or 0.40.x and Exercise Studio renumbered later rather than release backward.
+
+## January minimum viable scope
+Must: private invite-only team; parent/guardian-managed youth access and consent as applicable; authenticated coach access; server-side scoped reads/writes; schedule today's and future plans; athlete sees assignment and performs supported games; actual completed session and counts saved idempotently; coach sees completion and recorded results; retries and offline loss prevention; remove access/delete/export; no public profiles, video uploads, social features, billing, or unnecessary personal data. Start with synthetic/adult accounts before any youth data. Legal/security approval and parent onboarding before pilot.
+Nice to have: simple weekly completion summary. Defer: all-game analytics, remote velocity integrations, community videos, full offline sync, notifications, subscription. Offline session preservation is still a pilot requirement even if full sync is deferred.
+
+## Beta test register
+All entries pending field verification unless explicitly noted. Prior automated checks are not field passes.
+| ID | Area | Acceptance test | Priority | Status |
+|---|---|---|---|---|
+| T01 | Profile | Create with blank birthday, age 6, age 0, adult; edit/save; correct athlete | P1 | Retest |
+| T02 | Daily check-in | Routine check-in once, no coach sign-off, concern discussion prompt, no cooldown check-in | P0 | Retest |
+| T03 | Warm-up | Full and shortened completion; save; launch exact assigned game; no repeat prompt | P0 | Retest |
+| T04 | Training | Every supported assigned game respects intended settings; save exactly once | P0 | Pending |
+| T05 | Cooldown | Finish/save, return with checklist correct | P1 | Retest |
+| T06 | Recovery/rest | No inappropriate throwing, Pitching IQ rest credits, no unnecessary prompts | P0 | Pending |
+| T07 | Arcade | Crate, Robot, Sniper, At-Bats, Velocity, Disc, Baseball IQ; unconfigured profile access | P1 | Pending |
+| T08 | Coach programming | Individual, team, recurring, shared race; edit/cancel and future game conflict | P0 | Pending |
+| T09 | Workload | Actual app/external/warm-up counts, no double count, official vs practice | P0 | Pending |
+| T10 | Rest rules | Verify age/sanctioning-body rules from authoritative sources; boundaries | P0 | Pending |
+| T11 | ACWR | Independently calculate 7/28-day actual and prospective; missing history; threshold override | P0 | Retest |
+| T12 | Data | Backup/restore on iPhone/iPad, exact roster/history, quota and interruption | P0 | Pending |
+| T13 | UI | Portrait/landscape, readable exercise graphics, timers, accessibility | P1 | Retest |
+| T14 | Analytics | Command/velocity/at-bat/IQ totals, filters, leaderboards, progress | P1 | Pending |
+| T15 | Remote | Synthetic coach/parent/athlete A/B cross-device and cross-team isolation | P0 | Not started |
+| T16 | Remote | Invite/revoke, consent, deletion, retry, duplicates, stale assignment, unauthorized request | P0 | Not started |
+| T17 | Remote | End-to-end home assignment and coach sees result; no unapproved data collection | P0 | Not started |
+
+## Known issues / risk backlog
+| ID | Issue | Priority | Status | Evidence / next action |
+|---|---|---|---|---|
+| B01 | Repeated coach review / check-in friction | P1 | Fix submitted; retest | PR 78,79; run full home workflow |
+| B02 | Warm-up completion and direct launch | P0 | Fix submitted; retest | PR 79; verify stored completion and correct game |
+| B03 | Prescription advisories too late | P0 | Fix submitted; retest | PR 80,81; verify all editor paths and future warnings |
+| B04 | Exercise diagrams unclear | P1 | Partial improvement; retest | PR 82; athlete comprehension and technique review |
+| B05 | Minimum age / missing birthday | P1 | Fix submitted; retest | PR 83; both creation paths and edits |
+| B06 | Warm-up throws manually reported; missed/double counts | P0 | Open | Verify actual vs prescribed, design explicit counting before remote pilot |
+| B07 | Local data loss / concurrent devices | P0 | Open risk | PR 77 backup; no sync; test restoration |
+| B08 | ACWR and sanctioning rules not independently audited | P0 | Open | Verify boundaries and missing history; advisory not injury prediction |
+| B09 | Local coach toggle is not authorization | P0 | Remote blocker | Server-side role and tenant checks, parent consent |
+| B10 | Game-specific analytics and exact launch behavior | P1 | Open risk | Cross-game regression and real device tests |
+
+## Deferred feature backlog
+- Custom exercise library: private local IndexedDB uploads, metadata, routine builder, assigned warm-up/cooldown/recovery, video transfer. Prioritize later; no new exercise project during stabilization.
+- Community contributions: adult demonstrators initially, separate opt-in licensing, consent/likeness rights, moderation, removal, commercial-use terms and attorney review.
+- Optional AI video replacement, radar/Rapsodo, camera command, mechanics analysis, expanded organization routines after core release.
+- Override audit trail, individualized workload advisories, question-bank editorial review, improved 3D exercise demos.
+
+## Recent version history
+| Version | PR | Change | Verification |
+|---|---|---|---|
+| 0.31.6 | 77 | Local device backup/transfer | Automated checks reported; field pending |
+| 0.31.7 | 78 | Routine check-in unlock; concern discussion | Automated checks reported; field pending |
+| 0.31.8 | 79 | Warm-up save and launch; cooldown prompts | Automated checks reported; field pending |
+| 0.31.9 | 80 | Prospective prescription review | Automated checks reported; field pending |
+| 0.32.0 | 81 | Live prospective ACWR | Automated checks reported; field pending |
+| 0.32.1 | 82 | Exercise graphics and equipment | Automated checks reported; field pending |
+| 0.32.2 | 83 | Optional birthday, no minimum profile age | Automated checks reported; field pending |
+
+## Testing log template (append new rows)
+| Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
+|---|---|---|---|---|---|---|---|---|---|
+
+## Decision log
+- 2026-11-29: Major-feature freeze for stabilization; December home alpha and January practice pilot. Remote January goal is conditional; prioritize secure minimal vertical slice over Exercise Studio.
+- Coach-side prospective workload review, athlete-side minimal friction; preserve real new pain/rest restrictions and enforce coach plan ceilings. ACWR advisory descriptive, not safety clearance.
+- All planning estimates provisional; no real youth data in tracker or repository. Update this tracker at each discussion or PR; record field evidence separately from automated checks.
