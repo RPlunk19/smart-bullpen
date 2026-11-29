@@ -8,6 +8,7 @@ function cancelSequence(){epoch++;clearTimeout(delay);clearInterval(diceTicker);
 let throwToken="",throwSaveFailed=false;
 function newThrowToken(){throwToken=CoachCenter.uid();throwSaveFailed=false;}
 function saveThrows(entries){const ok=PlayerStore.checkpoint(entries);if(!ok){throwSaveFailed=true;alert("Throw record could not be saved. Stop throwing and keep this screen open. Save the result before leaving.");}return ok;}
+document.addEventListener("click",e=>{const link=e.target.closest?.("a[href]");if(!throwToken||!link)return;if(!confirm("Leave this session? Recorded throws are saved, but unfinished game progress may be lost. Cancel to keep playing.")){e.preventDefault();e.stopImmediatePropagation();}},true);
 function screen(id){if(id!=="play")cancelSequence();AvatarView.hide();for(const k of ["setup","play","result","competition","tournament"])$(k).hidden=k!==id;}
 function checkbox(parent,label,value,checked=false){const l=el("label",undefined,"check"),c=el("input");c.type="checkbox";c.value=value;c.checked=checked;l.append(c,el("span",label));parent.append(l);return c;}
 for(const [k,m] of Object.entries(N.modes))$("mode").append(opt(k,m.name));
