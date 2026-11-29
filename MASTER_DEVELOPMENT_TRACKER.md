@@ -52,6 +52,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | T19 | Assignment adherence | Tagged saved assignment, completed/partial/unverified/overdue, coach reschedule or excuse; no automatic repeat | P0 | Retest |
 | T20 | Game pitching rest | Coach prescription advisory, official game eligibility retained, pain and daily ceilings still enforced | P0 | Retest |
 
+| T21 | Arcade entry | Outstanding assignment prompts once per athlete/day/assignment per browser session; yes routes to Training; no allows Arcade; saved Arcade throws count without completing assignment | P1 | Retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -89,7 +91,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.32.3 | This PR | Actionable coach attention queue, consistent categories and direct links | Eight automated checks passed; field pending |
 
-| 0.32.4 | This PR | Assignment adherence, limited reschedule and game-rest advisory | Ten automated engine checks passed; field pending |
+| 0.32.4 | This PR | Assignment adherence, limited reschedule and game-rest advisory | Ten adherence engine checks and eight Arcade integration/static checks passed; field pending |
 
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
@@ -98,6 +100,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-29: Optional Arcade entry reminder for unfinished daily training; no repeat within same browser session for same athlete/day/assignment. Saved Arcade sessions count toward shared daily workload and analytics, not assignment completion. Existing ceiling/rest/pain safeguards remain; abandoned unsaved sessions still require outside-throw logging.
 - 2026-11-29: Recorded game pitching rest is a coach advisory for non-game training, not blanket clearance. Maintain official game eligibility display, acute symptoms and actual daily ceiling safeguards. Confirm governing rules before treating any throwing as permitted. Missed sessions require coach approval; simple move to today and shift discretionary rest to free tomorrow, complex conflicts/manual review. No automatic extra pitches.
 - 2026-11-29: Major-feature freeze for stabilization; December home alpha and January practice pilot. Remote January goal is conditional; prioritize secure minimal vertical slice over Exercise Studio.
 - Coach-side prospective workload review, athlete-side minimal friction; preserve real new pain/rest restrictions and enforce coach plan ceilings. ACWR advisory descriptive, not safety clearance.
