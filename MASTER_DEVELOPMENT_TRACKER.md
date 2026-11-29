@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-29 | Development milestone 0.32.3 (PR submitted; field verification pending).
+Updated 2026-11-29 | Development milestone 0.32.4 (PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -49,6 +49,9 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T18 | Coach attention | Dashboard count matches filter; scheduled rest alone is not an alert; visible reasons and direct corrective links; record review clears only new-record flags | P1 | Retest |
 
+| T19 | Assignment adherence | Tagged saved assignment, completed/partial/unverified/overdue, coach reschedule or excuse; no automatic repeat | P0 | Retest |
+| T20 | Game pitching rest | Coach prescription advisory, official game eligibility retained, pain and daily ceilings still enforced | P0 | Retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -64,6 +67,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | B10 | Game-specific analytics and exact launch behavior | P1 | Open risk | Cross-game regression and real device tests |
 
 | B11 | Coach attention count/filter mismatch; planned rest looks like an error; causes hidden | P1 | Fix submitted; retest | Home alpha 2026-11-29; 0.32.3, test T18 |
+
+| B12 | Missed assignments not surfaced; exact completion tracking incomplete | P0 | Partial fix submitted | 0.32.4; live testing, assignment revision and in-progress persistence outstanding |
 
 ## Deferred feature backlog
 - Custom exercise library: private local IndexedDB uploads, metadata, routine builder, assigned warm-up/cooldown/recovery, video transfer. Prioritize later; no new exercise project during stabilization.
@@ -84,6 +89,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.32.3 | This PR | Actionable coach attention queue, consistent categories and direct links | Eight automated checks passed; field pending |
 
+| 0.32.4 | This PR | Assignment adherence, limited reschedule and game-rest advisory | Ten automated engine checks passed; field pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -91,6 +98,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-29: Recorded game pitching rest is a coach advisory for non-game training, not blanket clearance. Maintain official game eligibility display, acute symptoms and actual daily ceiling safeguards. Confirm governing rules before treating any throwing as permitted. Missed sessions require coach approval; simple move to today and shift discretionary rest to free tomorrow, complex conflicts/manual review. No automatic extra pitches.
 - 2026-11-29: Major-feature freeze for stabilization; December home alpha and January practice pilot. Remote January goal is conditional; prioritize secure minimal vertical slice over Exercise Studio.
 - Coach-side prospective workload review, athlete-side minimal friction; preserve real new pain/rest restrictions and enforce coach plan ceilings. ACWR advisory descriptive, not safety clearance.
 - All planning estimates provisional; no real youth data in tracker or repository. Update this tracker at each discussion or PR; record field evidence separately from automated checks.
