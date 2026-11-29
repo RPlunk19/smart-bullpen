@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-29 | Development milestone 0.32.4 (PR submitted; field verification pending).
+Updated 2026-11-29 | Development milestone 0.32.5 (PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -54,6 +54,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T21 | Arcade entry | Outstanding assignment prompts once per athlete/day/assignment per browser session; yes routes to Training; no allows Arcade; saved Arcade throws count without completing assignment | P1 | Retest |
 
+| T22 | Coach calendar navigation | Upcoming date opens roster day table; team/unassigned scope preserved; active athlete irrelevant; explicit athlete links and edit actions work | P1 | Retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -71,6 +73,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | B11 | Coach attention count/filter mismatch; planned rest looks like an error; causes hidden | P1 | Fix submitted; retest | Home alpha 2026-11-29; 0.32.3, test T18 |
 
 | B12 | Missed assignments not surfaced; exact completion tracking incomplete | P0 | Partial fix submitted | 0.32.4; live testing, assignment revision and in-progress persistence outstanding |
+
+| B13 | Upcoming coach calendar defaults to active athlete instead of roster | P1 | Fix submitted | 0.32.5; T22; home alpha report 2026-11-29 |
 
 ## Deferred feature backlog
 - Custom exercise library: private local IndexedDB uploads, metadata, routine builder, assigned warm-up/cooldown/recovery, video transfer. Prioritize later; no new exercise project during stabilization.
@@ -93,6 +97,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.32.4 | This PR | Assignment adherence, limited reschedule and game-rest advisory | Ten adherence engine checks and eight Arcade integration/static checks passed; field pending |
 
+| 0.32.5 | This PR | Scoped daily roster calendar independent of active player | Nine static checks passed; field pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -100,6 +106,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-29: Coach calendar navigation defaults to roster scope, never active athlete; explicit player links remain individual. Upcoming day opens daily roster assignments; weekly calendar remains available.
 - 2026-11-29: Optional Arcade entry reminder for unfinished daily training; no repeat within same browser session for same athlete/day/assignment. Saved Arcade sessions count toward shared daily workload and analytics, not assignment completion. Existing ceiling/rest/pain safeguards remain; abandoned unsaved sessions still require outside-throw logging.
 - 2026-11-29: Recorded game pitching rest is a coach advisory for non-game training, not blanket clearance. Maintain official game eligibility display, acute symptoms and actual daily ceiling safeguards. Confirm governing rules before treating any throwing as permitted. Missed sessions require coach approval; simple move to today and shift discretionary rest to free tomorrow, complex conflicts/manual review. No automatic extra pitches.
 - 2026-11-29: Major-feature freeze for stabilization; December home alpha and January practice pilot. Remote January goal is conditional; prioritize secure minimal vertical slice over Exercise Studio.
