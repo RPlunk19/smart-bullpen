@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-29 | Development milestone 0.32.2 (deployment and merge status not independently verified).
+Updated 2026-11-29 | Development milestone 0.32.3 (PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -47,6 +47,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | T16 | Remote | Invite/revoke, consent, deletion, retry, duplicates, stale assignment, unauthorized request | P0 | Not started |
 | T17 | Remote | End-to-end home assignment and coach sees result; no unapproved data collection | P0 | Not started |
 
+| T18 | Coach attention | Dashboard count matches filter; scheduled rest alone is not an alert; visible reasons and direct corrective links; record review clears only new-record flags | P1 | Retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -60,6 +62,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | B08 | ACWR and sanctioning rules not independently audited | P0 | Open | Verify boundaries and missing history; advisory not injury prediction |
 | B09 | Local coach toggle is not authorization | P0 | Remote blocker | Server-side role and tenant checks, parent consent |
 | B10 | Game-specific analytics and exact launch behavior | P1 | Open risk | Cross-game regression and real device tests |
+
+| B11 | Coach attention count/filter mismatch; planned rest looks like an error; causes hidden | P1 | Fix submitted; retest | Home alpha 2026-11-29; 0.32.3, test T18 |
 
 ## Deferred feature backlog
 - Custom exercise library: private local IndexedDB uploads, metadata, routine builder, assigned warm-up/cooldown/recovery, video transfer. Prioritize later; no new exercise project during stabilization.
@@ -78,9 +82,13 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 0.32.1 | 82 | Exercise graphics and equipment | Automated checks reported; field pending |
 | 0.32.2 | 83 | Optional birthday, no minimum profile age | Automated checks reported; field pending |
 
+| 0.32.3 | This PR | Actionable coach attention queue, consistent categories and direct links | Eight automated checks passed; field pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
+
+| 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
 - 2026-11-29: Major-feature freeze for stabilization; December home alpha and January practice pilot. Remote January goal is conditional; prioritize secure minimal vertical slice over Exercise Studio.
