@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-30 | Development milestone 0.32.9 (Clubhouse PR submitted; field verification pending).
+Updated 2026-11-30 | Development milestone 0.33.0 (training workflow and Pitching IQ PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -61,7 +61,9 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | T24 | Throw accounting | 30 ceiling; 3 + 4 + 15 across levels/games = 22 recorded, 8 remaining; checkpoints survive navigation; finalization idempotent; correction does not erase physical count | P0 | Retest |
 | T25 | Session navigation | Early level completion carries unused allowance; confirm exit from all physical games; test Safari Back/close, multiplayer, tournaments and save failures | P0 | Retest |
 
-| T24 | Clubhouse | Three views, inline profile persistence and restrictions, player switching, saved achievements, streak including rest/IQ, sticky drip preview and equip | P1 | Field retest |
+| T26 | Clubhouse | Three views, inline profile persistence and restrictions, player switching, saved achievements, streak including rest/IQ, sticky drip preview and equip | P1 | Field retest |
+
+| T27 | Training checklist and quiz | Foundations 60-second timer; save/reopen review; legacy scoring; training vs rest/recovery checklist; check-in outside throws; 7/30-day calendar | P1 | Field retest |
 
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
@@ -116,6 +118,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.32.9 | This PR | Three-view Clubhouse, inline profile, achievement summaries and home streak | Eleven static/engine checks passed; browser testing pending |
 
+| 0.33.0 | This PR | Simplified daily training checklist, 30-day plan, 60-second Foundations Pitching IQ and answer review | Fourteen static/engine checks passed; iPad field testing pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -123,6 +127,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-30: User confirmed 0.32.9 merged; field feedback on younger athlete's quiz and Training Center. 0.33.0 uses 60 seconds for Foundations skill or level 1 Pitching IQ; other Pitching IQ and Baseball IQ keep 30 seconds. Persist selected answer and timer limit, explain using existing question bank; older wrong choices cannot be reconstructed. Training checklist leads, nonthrow days use appropriate activity, seven-day plan and 30-day future schedule retain game reporting. Existing restrictions and rest-credit confirmation retained. Correct duplicate T24 identifier for Clubhouse to T26. Exercise Studio remains deferred; this is stabilization, not scope expansion.
 - 2026-11-30: User reported five local persistence passes; second-device transfer pending. Clubhouse usability redesign preserves existing local player data, cosmetic body controls and restrictions; use existing development streak plus completed Baseball IQ rounds. Historical high scores limited to available saved records. No new cloud accounts.
 - 2026-11-30: B14/T23 failed in both Safari and installed home-screen shortcut. 0.32.8 removes unconditional startup roster write, checks recovery before mirroring a pristine default, adds save verification and non-personal storage diagnostics. Root cause and deployed build still unverified; release blocker remains until field pass.
 - 2026-11-29: Physical throws are recorded before accepting game results. Corrections retain physical count; final records replace checkpoints. Unused session budget carried forward for level-based games, subject to game limits and daily ceiling. No requirement to exhaust ceiling. Full interrupted game resume and reliable browser-back handling remain open; tournament path retains existing checkpoints.
