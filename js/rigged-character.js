@@ -44,7 +44,7 @@ function exercisePose(kind,phase=0,hand="Right"){
  function reach(s,target,bend){const sh=pos("upperarm_"+s),el=pos("lowerarm_"+s),wr=pos("hand_"+s),a=sh.distanceTo(el),b=el.distanceTo(wr),dir=target.clone().sub(sh),d=Math.max(Math.abs(a-b)+.001,Math.min(a+b-.001,dir.length()));dir.normalize();const axis=bend.clone().addScaledVector(dir,-bend.dot(dir)).normalize();const along=(a*a-b*b+d*d)/(2*d),off=Math.sqrt(Math.max(0,a*a-along*along)),mid=sh.clone().addScaledVector(dir,along).addScaledVector(axis,off);aim("upperarm_"+s,"lowerarm_"+s,mid.sub(sh));aim("lowerarm_"+s,"hand_"+s,target.clone().sub(pos("lowerarm_"+s)));}
  const floorKinds=new Set(["hips","rock","ham","cat","book","bridge","bird","dead","push","ytw","half"]);let contact=["foot_l","foot_r"],lift=0;
  arms([.18,-1,0],[.12,-1,.05]);legs([.08,-1,0],[.02,-1,0]);
- const standingFoot=Math.min(pos("foot_l").y,pos("foot_r").y),floorOffset=Math.max(0,standingFoot-new T.Box3().setFromObject(model,true).min.y);
+ const floorOffset=.10;
  switch(kind){
  case "jog":case "march":{
  const running=kind==="jog",a=running?.78:.4;
@@ -60,7 +60,7 @@ function exercisePose(kind,phase=0,hand="Right"){
  case "ankle":leg("l",[.09,-1,.36+.24*t],[0,-1,-.2]);leg("r",[-.09,-1,-.4],[0,-1,.2]);torso(.08*t);break;
  case "rotate":torso(0,1.0*alt);for(const s of ["l","r"]){const rot=V(sx(s)*.35,-.1,.8).applyAxisAngle(V(0,1,0),1.0*alt);arm(s,rot.toArray(),V(-sx(s)*.55,.1,.65).applyAxisAngle(V(0,1,0),1.0*alt).toArray());}break;
  case "circle":for(const s of ["l","r"])arm(s,[sx(s)*.85,.3*alt,.3*Math.cos(theta)],[sx(s)*.85,.3*alt,.3*Math.cos(theta)]);break;
- case "swing":for(const s of ["l","r"]){const f=(1+sx(s)*alt)/2,ang=f*2.95-.35;arm(s,[sx(s)*.09,-Math.cos(ang),Math.sin(ang)],[sx(s)*.09,-Math.cos(ang),Math.sin(ang)]);}break;
+ case "swing":for(const s of ["l","r"]){const f=(1+sx(s)*alt)/2,ang=f*3.35-.25;arm(s,[sx(s)*.09,-Math.cos(ang),Math.sin(ang)],[sx(s)*.09,-Math.cos(ang),Math.sin(ang)]);}break;
  case "raise":arms([.12,-Math.cos(Math.PI*t),Math.sin(Math.PI*t)],[.12,-Math.cos(Math.PI*t),Math.sin(Math.PI*t)]);break;
  case "wall":arms([.65-.45*t,-.15+.95*t,.2],[.08,1,.1]);break;
  case "w":arms([.42,-.8+.45*t,0],[.38,.8,.1]);break;
@@ -81,7 +81,7 @@ function exercisePose(kind,phase=0,hand="Right"){
  if(kind==="bird"){arm(side,[sx(side)*.07,-1+q, q],[0,-1+q,q]);leg(other,[sx(other)*.07,-1+q,-q],[0,-q,-1]);contact=["hand_"+other,"calf_"+side];}
  break;}
  case "ham":case "bridge":case "dead":case "book":{
- tilt(kind==="book"?-Math.PI/2:-Math.PI/2,kind==="book"?Math.PI/2:0);arms([.16,0,-1],[.1,0,-1]);legs([.12,.85,.45],[.08,-1,.3]);contact=["spine_03","pelvis","foot_l","foot_r"];
+ tilt(-Math.PI/2,kind==="book"?Math.PI/2:0);arms([.16,0,-1],[.1,0,-1]);legs([.12,.85,.45],[.08,-1,.3]);contact=["spine_03","pelvis","foot_l","foot_r"];
  if(kind==="ham"){leg(side,[sx(side)*.08,1,.08],[0,-1+2*t,.7*(1-t)]);const thigh=pos("calf_"+side);for(const s of ["l","r"])reach(s,thigh.clone().add(V(sx(s)*.08,-.1,0)),V(sx(s),0,1));}
  if(kind==="bridge"){leg("l",[.08,.55-.3*t,.85],[0,-1,0]);leg("r",[-.08,.55-.3*t,.85],[0,-1,0]);tilt(-Math.PI/2+.28*t);contact=["spine_03","foot_l","foot_r"];}
  if(kind==="dead"){arms([.07,1,0],[.07,1,0]);legs([.07,1,0],[.05,0,1]);arm(side,[sx(side)*.06,1-q,-q],[0,1-q,-q]);leg(other,[sx(other)*.07,1-q,q],[0,-q,1]);contact=["spine_03","pelvis"];}
