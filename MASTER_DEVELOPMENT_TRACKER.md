@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-12-01 | Development milestone 0.33.7 (indoor exercise facility submitted; visual review pending).
+Updated 2026-12-01 | Development milestone 0.33.8 (Robot Ring cinematic scoring submitted; field review pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -79,6 +79,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T34 | Exercise facility visuals | Turf, indoor walls/netting, camera rotation, full body and floor framing, soft contact shadow, performance on iPad/iPhone, fallback and unchanged gameplay scenes | P2 | Field retest |
 
+| T35 | Robot Ring scoring cinema | Compact health, shield and combo bars near target; automatic exchange overlay; attack/counter timing; skip and reduced motion; knockout and duel; checkpoint before playback; focus and throw count | P1 | Field retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -148,6 +150,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.33.7 | This PR | Shared indoor turf training facility for exercise avatar, static netting and equipment, procedural texture and soft ground shadow | Eleven mocked scene/static checks passed; real rendering and frame rate pending |
 
+| 0.33.8 | This PR | Compact Robot Ring scoring console and auto-opening battle exchange dialog, synchronized HP and skip | Fourteen static/timing checks passed; live browser and throw accounting retest pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -155,6 +159,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-12-01: User accepted exercise facility for now and requested Robot Ring scoring and animation layout refinement. Move health and combo into scoring console, auto-open existing animation per recorded pitch, show synchronized modal HP, allow skip and automatic return; graphics off/reduced motion skip overlay. Preserve combat engine and checkpoint/finalization logic. Solo counter is virtual; local duel waits for next human throw. Live iPad and accounting regression pending.
 - 2026-12-01: Implement shared indoor baseball facility for warm-up, cooldown and recovery. Procedural turf, perimeter markings, padded walls, cage netting, overhead structure and distant equipment; low-poly static geometry, local generated textures, soft shadow without shadow maps. Preserve original exercise camera framing, motion, routine timing and safety logic. No gameplay/Clubhouse backdrop change. Real-device visual and performance review pending.
 - 2026-12-01: Field feedback identified unsynchronized shuffle translation and incorrect reverse lunge knee direction. Use foot targets and pelvis timing with forward knee pole; separate step-back, descent/rotation, ascent and return; match standing trunk rotation amplitude. Approximate IK, not verified floor contact or exact joint angles. Other exercises and workout timing unchanged.
 - 2026-12-01: User reviewed first avatar rollout and requested distinct quicker jog, knee hug, actual jump, larger twist and overhead arm swing plus remaining exercises. Author first-pass procedural clips for all current routine entries and equipment substitutions, retain original diagrams on renderer failure. Contact correction is approximate, not full-body inverse kinematics or motion capture; review grounding, hand reach, floor posture, props, handedness and camera on device before accepting movement quality. Timing and workload logic unchanged.
