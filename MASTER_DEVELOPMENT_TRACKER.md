@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-30 | Development milestone 0.32.7 (PR submitted; field verification pending).
+Updated 2026-11-30 | Development milestone 0.32.9 (Clubhouse PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -56,10 +56,12 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T22 | Coach calendar navigation | Upcoming date opens roster day table; team/unassigned scope preserved; active athlete irrelevant; explicit athlete links and edit actions work | P1 | Retest |
 
-| T23 | Local persistence | Existing and imported roster survives normal browser closure/reopen at same origin; recover missing primary from IndexedDB; preserve active player, plans and history; export non-destructive | P0 | Retest |
+| T23 | Local persistence and device transfer | Five local field checks passed; cross-device export/import retention pending | P0 | 5/6 passed |
 
 | T24 | Throw accounting | 30 ceiling; 3 + 4 + 15 across levels/games = 22 recorded, 8 remaining; checkpoints survive navigation; finalization idempotent; correction does not erase physical count | P0 | Retest |
 | T25 | Session navigation | Early level completion carries unused allowance; confirm exit from all physical games; test Safari Back/close, multiplayer, tournaments and save failures | P0 | Retest |
+
+| T24 | Clubhouse | Three views, inline profile persistence and restrictions, player switching, saved achievements, streak including rest/IQ, sticky drip preview and equip | P1 | Field retest |
 
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
@@ -81,7 +83,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | B13 | Upcoming coach calendar defaults to active athlete instead of roster | P1 | Fix submitted | 0.32.5; T22; home alpha report 2026-11-29 |
 
-| B14 | Roster disappears after reopening | P0 | Field failure in both contexts; mitigation submitted | T23; compare before/after storage diagnostics on iPad; root cause unconfirmed |
+| B14 | Roster disappears after reopening | P0 | Resolved in tested normal-browsing environment | Private Browsing probable cause; five local persistence checks passed; second-device transfer pending |
 
 | B15 | Early level completion resets budget; accidental exit loses progress and throws; daily totals inaccurate | P0 | Partial fix submitted | 0.32.7 T24/T25; full game state resume, live game tests and tournament-specific reconciliation outstanding |
 
@@ -112,6 +114,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.32.7 | This PR | Provisional throw checkpoints, finalization, level carryover and exit warnings | Ten mocked accounting checks passed; live game verification pending |
 
+| 0.32.9 | This PR | Three-view Clubhouse, inline profile, achievement summaries and home streak | Eleven static/engine checks passed; browser testing pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -119,6 +123,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-30: User reported five local persistence passes; second-device transfer pending. Clubhouse usability redesign preserves existing local player data, cosmetic body controls and restrictions; use existing development streak plus completed Baseball IQ rounds. Historical high scores limited to available saved records. No new cloud accounts.
 - 2026-11-30: B14/T23 failed in both Safari and installed home-screen shortcut. 0.32.8 removes unconditional startup roster write, checks recovery before mirroring a pristine default, adds save verification and non-personal storage diagnostics. Root cause and deployed build still unverified; release blocker remains until field pass.
 - 2026-11-29: Physical throws are recorded before accepting game results. Corrections retain physical count; final records replace checkpoints. Unused session budget carried forward for level-based games, subject to game limits and daily ceiling. No requirement to exhaust ceiling. Full interrupted game resume and reliable browser-back handling remain open; tournament path retains existing checkpoints.
 - 2026-11-29: Local automatic save remains primary; IndexedDB recovery mirror and browser persistence request added. File export remains optional. Browser privacy mode, separate browser storage contexts, clearing site data and eviction of both stores cannot be fixed by local redundancy. Actual cause of reported reset unconfirmed; no claim of recovery for already lost records.
