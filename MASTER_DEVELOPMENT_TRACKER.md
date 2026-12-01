@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-12-01 | Development milestone 0.33.6 (shuffle and reverse lunge refinement submitted; visual review pending).
+Updated 2026-12-01 | Development milestone 0.33.7 (indoor exercise facility submitted; visual review pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -77,6 +77,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T33 | Shuffle and reverse lunge | Alternating planted feet and step cadence; reverse step before descent; forward knee bend, rear knee near floor, full comfortable trunk twist, rise before return; both sides | P1 | Field retest |
 
+| T34 | Exercise facility visuals | Turf, indoor walls/netting, camera rotation, full body and floor framing, soft contact shadow, performance on iPad/iPhone, fallback and unchanged gameplay scenes | P2 | Field retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -144,6 +146,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.33.6 | This PR | Phased shuffle foot placement and reverse lunge knee IK, slower lunge cadence and matching rotation | Eleven timeline/static checks passed; live rig/contact review pending |
 
+| 0.33.7 | This PR | Shared indoor turf training facility for exercise avatar, static netting and equipment, procedural texture and soft ground shadow | Eleven mocked scene/static checks passed; real rendering and frame rate pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -151,6 +155,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-12-01: Implement shared indoor baseball facility for warm-up, cooldown and recovery. Procedural turf, perimeter markings, padded walls, cage netting, overhead structure and distant equipment; low-poly static geometry, local generated textures, soft shadow without shadow maps. Preserve original exercise camera framing, motion, routine timing and safety logic. No gameplay/Clubhouse backdrop change. Real-device visual and performance review pending.
 - 2026-12-01: Field feedback identified unsynchronized shuffle translation and incorrect reverse lunge knee direction. Use foot targets and pelvis timing with forward knee pole; separate step-back, descent/rotation, ascent and return; match standing trunk rotation amplitude. Approximate IK, not verified floor contact or exact joint angles. Other exercises and workout timing unchanged.
 - 2026-12-01: User reviewed first avatar rollout and requested distinct quicker jog, knee hug, actual jump, larger twist and overhead arm swing plus remaining exercises. Author first-pass procedural clips for all current routine entries and equipment substitutions, retain original diagrams on renderer failure. Contact correction is approximate, not full-body inverse kinematics or motion capture; review grounding, hand reach, floor posture, props, handedness and camera on device before accepting movement quality. Timing and workload logic unchanged.
 - 2026-12-01: User requested reuse of customized rigged avatar for warm-up, cool-down and recovery. Initial rollout deliberately covers simple standing motions; floor, contact-sensitive, throwing and equipment demonstrations retain existing classic guide until individually authored and visually verified. Existing routines, timing, throwing safeguards, cues and completion logic unchanged. Full exercise animation coverage and live technique review remain outstanding; broader custom exercise studio deferred.
