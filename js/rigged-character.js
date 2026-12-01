@@ -27,6 +27,12 @@ export async function loadCandidate(kind){
 
 // Procedural exercise clips; contact correction uses actual rig joint positions.
 const exerciseKeys=new Set(["jog","highknee","march","shuffle","jack","lunge","split","side","hip","rotate","circle","swing","wall","w","squat","balance","throw","ankle","hips","half","rock","ham","cat","book","raise","rotation","scap","elbow","wrist","wristiso","bridge","bird","dead","push","ytw","iso","breath","band","bandrow","weights","plyo"]);
+
+// Foot targets and pelvis translation share one timeline. All directions are world-space.
+function stepEase(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);}
+function shuffleFrame(phase){const u=((phase%1)+1)%1*4,i=Math.floor(u),f=u-i,e=stepEase(f),h=Math.sin(Math.PI*f); // use separate planted foot coordinates, not a sinusoidal body drift
+const poses=[[-.50,-.16],[-.50,.52],[.18,.52],[-.50,.52],[-.50,-.16]],a=poses[i],b=poses[i+1];return {left:a[1]+(b[1]-a[1])*e,right:a[0]+(b[0]-a[0])*e,leftLift:i===0||i===3?.11*h:0,rightLift:i===1||i===2?.11*h:0};}
+function reverseFrame(phase){const u=((phase%1)+1)%1*2,side=u<1?"l":"r",f=u%1;const step=f<.24?stepEase(f/.24):f<.76?1:1-stepEase((f-.76)/.24),depth=f<.24?0:f<.46?stepEase((f-.24)/.22):f<.54?1:f<.76?1-stepEase((f-.54)/.22):0;return {side,step,depth,twist:depth*(side==="l"?-1:1)};}
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 const pos=n=>bones.get(n).getWorldPosition(new T.Vector3());
 function exercisePose(kind,phase=0,hand="Right"){
@@ -45,6 +51,10 @@ function exercisePose(kind,phase=0,hand="Right"){
  const floorKinds=new Set(["hips","rock","ham","cat","book","bridge","bird","dead","push","ytw","half"]);let contact=["foot_l","foot_r"],lift=0;
  arms([.18,-1,0],[.12,-1,.05]);legs([.08,-1,0],[.02,-1,0]);
  const floorOffset=.10;
+ // Solve the knee as the forward pole of a two-segment leg, with ankle pinned to its target.
+ function legIK(s,target){const hip=pos("thigh_"+s),knee=pos("calf_"+s),ankle=pos("foot_"+s),a=hip.distanceTo(knee),b=knee.distanceTo(ankle),delta=target.clone().sub(hip),raw=delta.length();if(raw<1e-6)return;const dir=delta.normalize(),d=Math.max(Math.abs(a-b)+.001,Math.min(a+b-.001,raw)),pole=V(0,0,1).addScaledVector(dir,-dir.z);if(pole.lengthSq()<1e-6)pole.set(0,1,0).addScaledVector(dir,-dir.y);pole.normalize();const along=(a*a-b*b+d*d)/(2*d),height=Math.sqrt(Math.max(0,a*a-along*along)),mid=hip.clone().addScaledVector(dir,along).addScaledVector(pole,height),end=hip.clone().addScaledVector(dir,d);aim("thigh_"+s,"calf_"+s,mid.sub(hip));aim("calf_"+s,"foot_"+s,end.sub(pos("calf_"+s)));}
+ function placeHips(y,x=0,z=0){root.position.set(x,y,z);root.updateMatrixWorld(true);}
+ let pinned=false;
  switch(kind){
  case "jog":case "march":{
  const running=kind==="jog",a=running?.78:.4;
@@ -52,10 +62,11 @@ function exercisePose(kind,phase=0,hand="Right"){
  contact=["foot_"+other];lift=running?.10*Math.pow(Math.abs(Math.sin(theta*2)),2):0;torso(.07);break;}
  case "highknee":{leg(side,[sx(side)*.05,-1+1.65*q,.85*q],[0,-1,-.25*q]);contact=["foot_"+other];const knee=pos("calf_"+side);for(const s of ["l","r"]){const neutral=pos("upperarm_"+s).add(V(sx(s)*.15,-.55,0));reach(s,neutral.lerp(knee.clone().add(V(sx(s)*.07,.04,.04)),q),V(sx(s),-.3,0));}break;}
  case "jack":{const open=t,flight=Math.pow(Math.sin(theta),2);arms([Math.sin(Math.PI*open),-Math.cos(Math.PI*open),.015],[Math.sin(Math.PI*open),-Math.cos(Math.PI*open),.015]);legs([.04+.42*open,-1+.08*flight,.08*flight],[.04+.42*open,-1,-.12*flight]);lift=.20*flight;break;}
- case "shuffle":{legs([.25+.22*t,-1,.08],[.18,-1,-.04]);root.position.x=.25*alt;contact=["foot_"+other];break;}
+ case "shuffle":{const f=shuffleFrame(phase),hips=(f.left+f.right)/2;const length=pos("thigh_l").distanceTo(pos("calf_l"))+pos("calf_l").distanceTo(pos("foot_l"));const y=pos("thigh_l").y;placeHips(floorOffset+.88*length-y,hips,0);legIK("l",V(f.left,floorOffset+f.leftLift,0));legIK("r",V(f.right,floorOffset+f.rightLift,0));arms([.24,-.65,.30],[.12,.15,.7]);pinned=true;break;}
  case "side":legs([.58,-1,0],[.36,-1,0]);leg(side,[sx(side)*.55,-.65,.55*q],[sx(side)*.16,-1,-.38*q]);torso(.16*q,0,-sx(side)*.12*q);root.position.x=.22*alt;break;
  case "hip":case "balance":leg(side,[sx(side)*(kind==="hip"?.8*q:.12*q),-1+.8*q,.65*q],[0,-1,-.3*q]);contact=["foot_"+other];if(kind==="balance")arms([.75,-.25,.35],[.75,-.15,.35]);break;
- case "lunge":case "split":{const f=kind==="split"?.8:t;leg(side,[sx(side)*.08,-1+.58*t,.68*f],[0,-1,-.4*t]);leg(other,[sx(other)*.08,-1,-.64*f],[0,-.8,.35*t]);torso(.07,kind==="lunge"?.6*alt:0);arms([.35,-.5,.65],[.1,0,.8]);contact=["foot_"+side,"foot_"+other];break;}
+ case "lunge":{const f=reverseFrame(phase),back=f.side,front=back==="l"?"r":"l",sign=sx(front);const hip=pos("thigh_"+front),a=hip.distanceTo(pos("calf_"+front)),b=pos("calf_"+front).distanceTo(pos("foot_"+front)),length=a+b,halfWidth=Math.abs(pos("thigh_l").x-pos("thigh_r").x)/2;const stepLength=a+b,backZ=-stepLength*f.step,hipZ=-a*f.depth+(1-f.depth)*backZ*.5,standingHeight=Math.sqrt(Math.max(0,(length-.025)**2-(backZ*.5)**2)),hipHeight=standingHeight+(b-standingHeight)*f.depth;placeHips(floorOffset+hipHeight-hip.y,0,hipZ);legIK(front,V(sign*halfWidth,floorOffset,0));legIK(back,V(-sign*halfWidth,floorOffset+.04*f.step+.09*Math.sin(Math.PI*f.step)*(1-f.depth),backZ));torso(0,f.twist);for(const s of ["l","r"]){arm(s,V(sx(s)*.35,-.1,.8).applyAxisAngle(V(0,1,0),f.twist).toArray(),V(-sx(s)*.55,.1,.65).applyAxisAngle(V(0,1,0),f.twist).toArray());}pinned=true;break;}
+ case "split":{const f=.8;leg(side,[sx(side)*.08,-1+.58*t,.68*f],[0,-1,-.4*t]);leg(other,[sx(other)*.08,-1,-.64*f],[0,-.8,.35*t]);torso(.07);arms([.35,-.5,.65],[.1,0,.8]);break;}
  case "half":leg(side,[sx(side)*.1,.02,.95],[0,-1,0]);leg(other,[sx(other)*.1,-1,0],[0,0,-1]);contact=["foot_"+side,"calf_"+other];torso(.09*t);root.position.z=.12*t;break;
  case "ankle":leg("l",[.09,-1,.36+.24*t],[0,-1,-.2]);leg("r",[-.09,-1,-.4],[0,-1,.2]);torso(.08*t);break;
  case "rotate":torso(0,1.0*alt);for(const s of ["l","r"]){const rot=V(sx(s)*.35,-.1,.8).applyAxisAngle(V(0,1,0),1.0*alt);arm(s,rot.toArray(),V(-sx(s)*.55,.1,.65).applyAxisAngle(V(0,1,0),1.0*alt).toArray());}break;
@@ -93,7 +104,7 @@ function exercisePose(kind,phase=0,hand="Right"){
  }
  root.updateMatrixWorld(true);
  const min=Math.min(...contact.map(n=>pos(n).y));
- root.position.y+=-min+(floorKinds.has(kind)?Math.min(.10,floorOffset):floorOffset)+lift;
+ if(!pinned)root.position.y+=-min+(floorKinds.has(kind)?Math.min(.10,floorOffset):floorOffset)+lift;
  root.updateMatrixWorld(true);return true;
 }
  function exerciseJoint(name){return bones.has(name)?pos(name):null;}

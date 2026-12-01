@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-12-01 | Development milestone 0.33.5 (full procedural exercise motion coverage submitted; visual review pending).
+Updated 2026-12-01 | Development milestone 0.33.6 (shuffle and reverse lunge refinement submitted; visual review pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -75,6 +75,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T32 | Exercise motion refinement | Jog vs knee hug, jack flight/landing, trunk rotation, overhead swings; all 17 warm-up and 26 recovery entries and equipment substitutions map to authored clips; actual pose, contact, equipment and iPad frame rate review | P1 | Field retest |
 
+| T33 | Shuffle and reverse lunge | Alternating planted feet and step cadence; reverse step before descent; forward knee bend, rear knee near floor, full comfortable trunk twist, rise before return; both sides | P1 | Field retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -140,6 +142,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.33.5 | This PR | Revised jog, high knees, jacks, trunk rotation, arm swings; expanded procedural avatar motion library and visual props | Twelve static/engine checks passed; real rig rendering and technique unverified |
 
+| 0.33.6 | This PR | Phased shuffle foot placement and reverse lunge knee IK, slower lunge cadence and matching rotation | Eleven timeline/static checks passed; live rig/contact review pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -147,6 +151,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-12-01: Field feedback identified unsynchronized shuffle translation and incorrect reverse lunge knee direction. Use foot targets and pelvis timing with forward knee pole; separate step-back, descent/rotation, ascent and return; match standing trunk rotation amplitude. Approximate IK, not verified floor contact or exact joint angles. Other exercises and workout timing unchanged.
 - 2026-12-01: User reviewed first avatar rollout and requested distinct quicker jog, knee hug, actual jump, larger twist and overhead arm swing plus remaining exercises. Author first-pass procedural clips for all current routine entries and equipment substitutions, retain original diagrams on renderer failure. Contact correction is approximate, not full-body inverse kinematics or motion capture; review grounding, hand reach, floor posture, props, handedness and camera on device before accepting movement quality. Timing and workload logic unchanged.
 - 2026-12-01: User requested reuse of customized rigged avatar for warm-up, cool-down and recovery. Initial rollout deliberately covers simple standing motions; floor, contact-sensitive, throwing and equipment demonstrations retain existing classic guide until individually authored and visually verified. Existing routines, timing, throwing safeguards, cues and completion logic unchanged. Full exercise animation coverage and live technique review remain outstanding; broader custom exercise studio deferred.
 - 2026-11-30: Add ACWR graph using shared throwing trend renderer and matching athlete colors. Fixed descriptive bands below 0.8 and above 1.3 red, inclusive 0.8–1.3 green; independent filters; historical 35-day confirmation for each point, no interpolation or missing-data assumptions. No change to individualized review reference, workload formula or safety restrictions.
