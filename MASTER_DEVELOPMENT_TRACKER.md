@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-29 | Development milestone 0.32.7 (PR submitted; field verification pending).
+Updated 2026-11-30 | Development milestone 0.32.7 (PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -56,7 +56,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T22 | Coach calendar navigation | Upcoming date opens roster day table; team/unassigned scope preserved; active athlete irrelevant; explicit athlete links and edit actions work | P1 | Retest |
 
-| T23 | Local persistence | Existing and imported roster survives normal browser closure/reopen at same origin; recover missing primary from IndexedDB; preserve active player, plans and history; export non-destructive | P0 | Retest |
+| T23 | Local persistence | Existing and imported roster survives normal browser closure/reopen at same origin AND same storage context; verify Safari and installed shortcut separately; recover missing primary from IndexedDB; preserve active player, plans and history; export non-destructive | P0 | Failed field report; diagnosis pending |
 
 | T24 | Throw accounting | 30 ceiling; 3 + 4 + 15 across levels/games = 22 recorded, 8 remaining; checkpoints survive navigation; finalization idempotent; correction does not erase physical count | P0 | Retest |
 | T25 | Session navigation | Early level completion carries unused allowance; confirm exit from all physical games; test Safari Back/close, multiplayer, tournaments and save failures | P0 | Retest |
@@ -81,7 +81,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | B13 | Upcoming coach calendar defaults to active athlete instead of roster | P1 | Fix submitted | 0.32.5; T22; home alpha report 2026-11-29 |
 
-| B14 | Roster disappears on browser reopen after device transfer | P0 | Recovery improvement submitted; root cause unconfirmed | 0.32.6 / T23; test actual iPhone/iPad same normal browser and origin; backup before closing existing populated tab |
+| B14 | Roster disappears on browser reopen after device transfer | P0 | Reopened: field test failed; root cause unconfirmed | 2026-11-30 iPad home-screen shortcut returns Player 1 after new profile creation; distinguish Safari vs standalone contexts and same-context persistence; deployed build unverified |
 
 | B15 | Early level completion resets budget; accidental exit loses progress and throws; daily totals inaccurate | P0 | Partial fix submitted | 0.32.7 T24/T25; full game state resume, live game tests and tournament-specific reconciliation outstanding |
 
@@ -118,7 +118,10 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
+| 2026-11-30 | T23 | Deployed version unverified | iPad home-screen shortcut | New player, close tab/browser, reopen shortcut | Existing profile | Player 1 | Fail | B14 | Pending |
+
 ## Decision log
+- 2026-11-30: Keep B14 a release blocker. WebKit documents standalone web app storage isolation from Safari. Preserve existing contexts and backups; test separate fictional profiles through same-context closure/reopen, check exact deployment and storage write/read status before further recovery changes. No code fix claimed.
 - 2026-11-29: Physical throws are recorded before accepting game results. Corrections retain physical count; final records replace checkpoints. Unused session budget carried forward for level-based games, subject to game limits and daily ceiling. No requirement to exhaust ceiling. Full interrupted game resume and reliable browser-back handling remain open; tournament path retains existing checkpoints.
 - 2026-11-29: Local automatic save remains primary; IndexedDB recovery mirror and browser persistence request added. File export remains optional. Browser privacy mode, separate browser storage contexts, clearing site data and eviction of both stores cannot be fixed by local redundancy. Actual cause of reported reset unconfirmed; no claim of recovery for already lost records.
 - 2026-11-29: Coach calendar navigation defaults to roster scope, never active athlete; explicit player links remain individual. Upcoming day opens daily roster assignments; weekly calendar remains available.
