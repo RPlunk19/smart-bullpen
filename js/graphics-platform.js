@@ -18,7 +18,7 @@ export function createStage(canvas,container){
  function disposeObject(obj){obj.traverse(o=>{if(o.isMesh){o.geometry?.dispose();for(const m of Array.isArray(o.material)?o.material:[o.material])m?.dispose();}});}
  function setModel(next){if(model){scene.remove(model);disposeObject(model);}model=next;if(model){model.position.y=.16;scene.add(model);}}
  function setFraming(wide){dist=wide?16:6.7;target=wide?1:1.5;stage.visible=!wide;trim.visible=!wide;floor.visible=!wide;scene.fog.near=wide?23:12;scene.fog.far=wide?45:27;setAngle(angle);}
- function exerciseFraming(){dist=7.5;target=1.35;stage.visible=false;trim.visible=false;floor.visible=true;setAngle(angle);}
+ function exerciseFraming(floorPose=false){dist=floorPose?8:7.5;target=floorPose?.65:1.35;stage.visible=false;trim.visible=false;floor.visible=true;setAngle(angle);}
  function render(){renderer.render(scene,camera);}
  setAngle(angle);setQuality(quality);return {renderer,scene,camera,setModel,setAngle,setLight,setQuality,setFraming,exerciseFraming,resize,render,dispose(){disposeObject(scene);renderer.dispose();}};
 }
