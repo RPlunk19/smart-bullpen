@@ -30,7 +30,7 @@ export async function loadCandidate(kind){
 const exerciseKeys=new Set(["march","shuffle","jack","lunge","side","hip","rotate","circle","swing","wall","w","squat","balance","throw","ankle","hips","half","rock","ham","cat","book","raise","rotation","scap","elbow","wrist","bridge","bird","dead","push","ytw","iso","breath","band","bandrow","weights","plyo"]);
 const V=(x,y,z)=>new T.Vector3(x,y,z);
 function exercisePose(kind,phase=0,hand="Right"){
- if(!exerciseKeys.has(kind))return false;
+ if(!exerciseKeys.has(kind)||["hips","rock","ham","cat","book","bridge","bird","dead","push","ytw","half","wall","band","bandrow","weights","plyo","throw","iso","wrist","scap","ankle","lunge","side","shuffle","balance","hip","squat"].includes(kind))return false;
  root.rotation.set(0,0,0);root.position.set(0,.16,0);restore();
  const t=(1-Math.cos(phase*2*Math.PI))/2,alt=Math.sin(phase*2*Math.PI),side=alt>=0?"l":"r",other=side==="l"?"r":"l",q=Math.abs(alt),sx=s=>s==="l"?1:-1;
  const arm=(s,a,b)=>{aim("upperarm_"+s,"lowerarm_"+s,V(...a));aim("lowerarm_"+s,"hand_"+s,V(...b));};
