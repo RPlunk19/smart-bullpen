@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-30 | Development milestone 0.33.0 (training workflow and Pitching IQ PR submitted; field verification pending).
+Updated 2026-11-30 | Development milestone 0.33.1 (daily coach results PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -65,6 +65,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T27 | Training checklist and quiz | Foundations 60-second timer; save/reopen review; legacy scoring; training vs rest/recovery checklist; check-in outside throws; 7/30-day calendar | P1 | Field retest |
 
+| T28 | Daily coach results | Scoped completion count matches roster; assigned vs unassigned/provisional; rest quiz confirmation and recovery; per-date command heat map and pitch filter; individual measured/unmeasured velocity; quiz responses and older missing choices | P1 | Field retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -120,6 +122,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.33.0 | This PR | Simplified daily training checklist, 30-day plan, 60-second Foundations Pitching IQ and answer review | Fourteen static/engine checks passed; iPad field testing pending |
 
+| 0.33.1 | This PR | Daily completion tile, roster result summaries and athlete/date detail | Twelve static/engine checks passed; live browser pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -127,6 +131,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-30: Coach daily results share one completion calculation: count unique athletes with all eligible assigned training/rest/recovery completed; exclude excused/rescheduled, game/away and unassigned from denominator; arcade-only activity does not complete assigned training. Results include all same-day saved sessions, including labeled provisional records, not just assigned activities. Historical missing detail remains unavailable. No cloud or authentication change.
 - 2026-11-30: User confirmed 0.32.9 merged; field feedback on younger athlete's quiz and Training Center. 0.33.0 uses 60 seconds for Foundations skill or level 1 Pitching IQ; other Pitching IQ and Baseball IQ keep 30 seconds. Persist selected answer and timer limit, explain using existing question bank; older wrong choices cannot be reconstructed. Training checklist leads, nonthrow days use appropriate activity, seven-day plan and 30-day future schedule retain game reporting. Existing restrictions and rest-credit confirmation retained. Correct duplicate T24 identifier for Clubhouse to T26. Exercise Studio remains deferred; this is stabilization, not scope expansion.
 - 2026-11-30: User reported five local persistence passes; second-device transfer pending. Clubhouse usability redesign preserves existing local player data, cosmetic body controls and restrictions; use existing development streak plus completed Baseball IQ rounds. Historical high scores limited to available saved records. No new cloud accounts.
 - 2026-11-30: B14/T23 failed in both Safari and installed home-screen shortcut. 0.32.8 removes unconditional startup roster write, checks recovery before mirroring a pristine default, adds save verification and non-personal storage diagnostics. Root cause and deployed build still unverified; release blocker remains until field pass.
