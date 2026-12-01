@@ -1,5 +1,5 @@
 # Smart Bullpen — Master Development Tracker
-Updated 2026-11-30 | Development milestone 0.33.1 (daily coach results PR submitted; field verification pending).
+Updated 2026-11-30 | Development milestone 0.33.2 (individual throwing trends PR submitted; field verification pending).
 This file is the canonical project tracker. At each project discussion or build, consult it, reconcile changes, add new issues/decisions, record PR and validation evidence, and distinguish implemented from field-verified. Do not advance versions merely because a feature has been coded. No real athlete names, birthdays, wellness records or credentials in GitHub.
 
 ## Immediate objective
@@ -67,6 +67,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | T28 | Daily coach results | Scoped completion count matches roster; assigned vs unassigned/provisional; rest quiz confirmation and recovery; per-date command heat map and pitch filter; individual measured/unmeasured velocity; quiz responses and older missing choices | P1 | Field retest |
 
+| T29 | Seven-day throwing trends | Individual daily lines match workload totals; team scope; expand/close; select one/multiple/all/none; confirmed zero vs missing data; retain filters within scope; numerical table | P1 | Field retest |
+
 ## Known issues / risk backlog
 | ID | Issue | Priority | Status | Evidence / next action |
 |---|---|---|---|---|
@@ -124,6 +126,8 @@ All entries pending field verification unless explicitly noted. Prior automated 
 
 | 0.33.1 | This PR | Daily completion tile, roster result summaries and athlete/date detail | Twelve static/engine checks passed; live browser pending |
 
+| 0.33.2 | This PR | Individual 7-day workload lines, expanded chart and athlete filters | Twelve static/engine checks passed; browser pending |
+
 ## Testing log template (append new rows)
 | Date | Test ID | Build / PR | Device/browser | Scenario (anonymous) | Expected | Actual | Pass/fail | Issue ID | Retest build |
 |---|---|---|---|---|---|---|---|---|---|
@@ -131,6 +135,7 @@ All entries pending field verification unless explicitly noted. Prior automated 
 | 2026-11-29 | T18 | 0.32.2 reported | iPhone | Scheduled rest plus missing age | One actionable athlete | Two in Needs Attention, one Needs Review | Fail | B11 | 0.32.3 |
 
 ## Decision log
+- 2026-11-30: Replace team aggregate seven-day bars with individual daily known-throw lines; overview always shows entire selected roster, expanded chart supports athlete selection and numerical totals. Plot positive known counts even if unconfirmed (hollow marker); confirmed zero is plotted, unknown zero is a gap. No change to workload accounting or safety rules.
 - 2026-11-30: Coach daily results share one completion calculation: count unique athletes with all eligible assigned training/rest/recovery completed; exclude excused/rescheduled, game/away and unassigned from denominator; arcade-only activity does not complete assigned training. Results include all same-day saved sessions, including labeled provisional records, not just assigned activities. Historical missing detail remains unavailable. No cloud or authentication change.
 - 2026-11-30: User confirmed 0.32.9 merged; field feedback on younger athlete's quiz and Training Center. 0.33.0 uses 60 seconds for Foundations skill or level 1 Pitching IQ; other Pitching IQ and Baseball IQ keep 30 seconds. Persist selected answer and timer limit, explain using existing question bank; older wrong choices cannot be reconstructed. Training checklist leads, nonthrow days use appropriate activity, seven-day plan and 30-day future schedule retain game reporting. Existing restrictions and rest-credit confirmation retained. Correct duplicate T24 identifier for Clubhouse to T26. Exercise Studio remains deferred; this is stabilization, not scope expansion.
 - 2026-11-30: User reported five local persistence passes; second-device transfer pending. Clubhouse usability redesign preserves existing local player data, cosmetic body controls and restrictions; use existing development streak plus completed Baseball IQ rounds. Historical high scores limited to available saved records. No new cloud accounts.
