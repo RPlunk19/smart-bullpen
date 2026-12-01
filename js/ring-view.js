@@ -12,7 +12,7 @@ const RingView=(()=>{
  function show(data,entry,profiles,ms=1800,start=performance.now()){
   latest={data,entry,profiles,ms,start};if(mode==='off')return;
   if(mode==='classic'||failed){classic(data,entry,ms,start);return;}
-  if(scene&&key===data.key&&scene.ready){try{RingVisuals.stop();legacy.hidden=true;canvas.hidden=false;scene.show(data,entry,ms,start);setStatus('Enhanced 3D • live Clubhouse avatars');}catch{fallback();}return;}
+  if(scene&&key===data.key&&scene.ready){try{RingVisuals.stop();legacy.hidden=true;canvas.hidden=false;scene.show(data,entry,ms,start);scene.resize();setStatus('Enhanced 3D • live Clubhouse avatars');}catch{fallback();}return;}
   if(key===data.key){classic(data,entry,ms,start);setStatus('Loading enhanced arena…');return;}
   drop();key=data.key;const ticket=++serial;
   classic(data,entry,ms,start);setStatus('Loading enhanced arena…');
