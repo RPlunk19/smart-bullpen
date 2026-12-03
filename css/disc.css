@@ -2,3 +2,5 @@
 .disc #course3D{width:100%;height:clamp(260px,65vw,480px);display:block}.disc #clubInfo{margin:8px 0;padding:10px}.disc #viewStatus{font-size:.8rem;color:#c3d0df}.disc #lie{font-weight:bold;margin:8px 0}
 
 .discShotHud{display:flex;justify-content:space-between;gap:12px;background:#192b3e;padding:10px;border-radius:10px;margin:6px 0}.discShotHud strong{display:block;color:#edbd59;font-size:1.4rem}#inlineThrowReview{max-width:min(92vw,520px);max-height:85vh;overflow:auto}#inlineThrowReview label{display:block;margin:8px 0}
+
+#discCinema{box-sizing:border-box;width:min(94vw,920px);max-height:92dvh;overflow:auto;padding:12px;color:#f1f5f9;background:#142638;border:1px solid #526a80}#discCinema h2{margin:0;color:#edbd59}#discCinema #cinemaInfo{margin:6px 0}#discCinema #course3D,#discCinema #courseCanvas{width:100%;height:clamp(180px,55dvh,510px);object-fit:contain}#discCinema button{width:100%}
