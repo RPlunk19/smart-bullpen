@@ -73,7 +73,7 @@ function exercisePose(kind,phase=0,hand="Right"){
  case "circle":for(const s of ["l","r"])arm(s,[sx(s)*.85,.3*alt,.3*Math.cos(theta)],[sx(s)*.85,.3*alt,.3*Math.cos(theta)]);break;
  case "swing":for(const s of ["l","r"]){const f=(1+sx(s)*alt)/2,ang=f*3.35-.25;arm(s,[sx(s)*.09,-Math.cos(ang),Math.sin(ang)],[sx(s)*.09,-Math.cos(ang),Math.sin(ang)]);}break;
  case "raise":arms([.12,-Math.cos(Math.PI*t),Math.sin(Math.PI*t)],[.12,-Math.cos(Math.PI*t),Math.sin(Math.PI*t)]);break;
- case "wall":arms([.65-.45*t,-.15+.95*t,.2],[.08,1,.1]);break;
+ case "wall":{for(const s of ["l","r"]){const sh=pos("upperarm_"+s),a=sh.distanceTo(pos("lowerarm_"+s)),b=pos("lowerarm_"+s).distanceTo(pos("hand_"+s));const reachZ=.55,available=Math.sqrt(Math.max(.04,(a+b-.04)**2-reachZ**2));reach(s,V(sh.x+sx(s)*.12,sh.y+available*(.12+.80*t),reachZ),V(sx(s),-1,0));}break;}
  case "w":arms([.42,-.8+.45*t,0],[.38,.8,.1]);break;
  case "squat":legs([.13,-1+.68*t,.8*t],[.08,-1,-.55*t]);arms([.15,-.4,.85],[.08,-.1,.9]);torso(.2*t);break;
  case "rotation":case "band":arms([.1,-1,0],[.12+.85*t,0,1-.8*t]);break;
@@ -83,7 +83,7 @@ function exercisePose(kind,phase=0,hand="Right"){
  case "elbow":case "weights":arms([.12,-1,0],[.08,-Math.cos(Math.PI*t),Math.sin(Math.PI*t)]);break;
  case "wrist":arms([.12,-1,0],[.08,0,1]);for(const s of ["l","r"])bones.get("hand_"+s)?.rotateX(.25*alt);break;
  case "throw":case "plyo":{const throwing=hand==="Left"?"l":"r",free=throwing==="l"?"r":"l";torso(.18*t,sx(throwing)*.55*(1-2*t));arm(throwing,[sx(throwing)*(.75-.55*t),.35-.4*t,.15+.85*t],[sx(throwing)*.15,.85-1.4*t,.15+.85*t]);arm(free,[sx(free)*.2,-.35,.75],[sx(free)*.1,0,.75]);leg(free,[sx(free)*.08,-1+.18*t,.55*t],[0,-1,0]);break;}
- case "hips":tilt(-.08);legs([.5,-.12,.85],[.15,-.35,-.9]);for(const s of ["l","r"]){leg(s,[sx(s)*.38+.45*alt,-.1,.8],[sx(s)*.15+.5*alt,-.35,-.8]);arm(s,[sx(s)*.3,-.8,-.45],[sx(s)*.15,-.9,-.3]);}contact=["pelvis","hand_l","hand_r"];break;
+ case "hips":{tilt(-.06);const roll=Math.cos(theta),drop=Math.abs(roll),center=Math.sqrt(Math.max(0,1-roll*roll));for(const s of ["l","r"]){const sign=sx(s);leg(s,[sign*.44+.58*roll,.12+.72*center,.68],[.78*roll-sign*.12,-.12-.85*center,-.48*drop+.10*center]);arm(s,[sign*.32,-.78,-.48],[sign*.12,-.92,-.30]);}contact=["pelvis","hand_l","hand_r","foot_l","foot_r"];break;}
  case "cat":case "push":case "rock":case "bird":{
  tilt(Math.PI/2);arms([.06,-1,0],[.05,-1,0]);legs([.05,-1,0],[.05,0,-1]);contact=["hand_l","hand_r","calf_l","calf_r"];
  if(kind==="cat")torso(.23*alt);
@@ -103,8 +103,13 @@ function exercisePose(kind,phase=0,hand="Right"){
  default:return false;
  }
  root.updateMatrixWorld(true);
+ // Use the posed skin, not just ankle/pelvis joint centers, to keep the visible body above turf.
  const min=Math.min(...contact.map(n=>pos(n).y));
- if(!pinned)root.position.y+=-min+(floorKinds.has(kind)?Math.min(.10,floorOffset):floorOffset)+lift;
+ if(!pinned)root.position.y+=-min+floorOffset+lift;
+ root.updateMatrixWorld(true);
+ const vertex=new T.Vector3();let skinMin=Infinity;
+ for(const mesh of meshes){if(!mesh.visible||!mesh.geometry?.attributes?.position)continue;const count=mesh.geometry.attributes.position.count;for(let i=0;i<count;i++){mesh.getVertexPosition(i,vertex);vertex.applyMatrix4(mesh.matrixWorld);skinMin=Math.min(skinMin,vertex.y);}}
+ if(Number.isFinite(skinMin)){const clearance=.025+(!pinned?lift:0);if(!pinned||skinMin<.025)root.position.y+=clearance-skinMin;}
  root.updateMatrixWorld(true);return true;
 }
  function exerciseJoint(name){return bones.has(name)?pos(name):null;}
