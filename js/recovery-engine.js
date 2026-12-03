@@ -3,7 +3,6 @@ const Recovery=(()=>{
 const rows=[
 ["Move","Easy walk or march",60,"Move easily; no need to raise your heart rate much.","march"],
 ["Move","Gentle lateral stepping",60,"Small comfortable steps.","side"],
-["Move","Relaxed whole-body movement",60,"Walk and gently swing arms.","march"],
 ["Mobility","Ankle rocks",60,"Hold support; move knee forward over toes without forcing.","ankle"],
 ["Mobility","90/90 hip transitions",60,"Sit with knees bent; use hands for support. Move within comfort.","hips"],
 ["Mobility","Half-kneeling hip mobility",60,"Small forward shift; switch sides halfway.","lunge"],

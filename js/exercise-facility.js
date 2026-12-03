@@ -37,6 +37,7 @@ export function createExerciseFacility(T){
  for(let y=0;y<shadowSize;y++)for(let x=0;x<shadowSize;x++){const i=(y*shadowSize+x)*4,d=Math.hypot((x+.5-32)/32,(y+.5-32)/32);shadowData[i]=8;shadowData[i+1]=15;shadowData[i+2]=10;shadowData[i+3]=Math.round(100*Math.max(0,1-d)**2);}
  const shadowMap=new T.DataTexture(shadowData,64,64,T.RGBAFormat);shadowMap.needsUpdate=true;shadowMap.magFilter=T.LinearFilter;textures.push(shadowMap);
  const shadow=new T.Mesh(new T.PlaneGeometry(3.5,3.5),new T.MeshBasicMaterial({map:shadowMap,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1}));shadow.rotation.x=-Math.PI/2;shadow.position.y=.014;root.add(shadow);
- function update(model,floorPose){shadow.position.x=model?.position.x||0;shadow.position.z=model?.position.z||0;shadow.scale.set(floorPose?1.35:.85,floorPose?1.35:.85,1);}
+ const wallStation=box(3.2,3.5,.12,wall,0,1.75,11.28);wallStation.visible=false;
+ function update(model,floorPose,wallPose=false){wallStation.visible=wallPose;shadow.position.x=model?.position.x||0;shadow.position.z=model?.position.z||0;shadow.scale.set(floorPose?1.35:.85,floorPose?1.35:.85,1);}
  return {root,update,dispose(){const geometries=new Set(),materials=new Set();root.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)for(const m of Array.isArray(o.material)?o.material:[o.material])materials.add(m);});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());textures.forEach(t=>t.dispose());root.removeFromParent();}};
 }
